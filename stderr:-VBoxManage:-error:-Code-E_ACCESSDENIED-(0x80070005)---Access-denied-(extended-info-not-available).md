@@ -9,8 +9,15 @@ VBoxManage: error: Context: "EnableStaticIPConfig(Bstr(pszIp).raw(), Bstr(pszNet
 
 ### Solution
 
-Update `vagrant_ip:` with the following ip address `192.168.56.1`
+Update `vagrant_ip:` with the following ip address `192.168.56.1` `workaround`
 
 https://stackoverflow.com/questions/69728426/e-accessdenied-when-creating-a-host-only-interface-on-virtualbox-via-vagrant
+
+#### Permanent solution
+
+Add the following line into Vagrantfile before the  Vagrant ip configuration block:.
+
+`AutoNetwork.default_pool = '192.168.56.1/24'`
+
 
 
